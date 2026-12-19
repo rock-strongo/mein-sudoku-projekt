@@ -206,6 +206,8 @@ function update() {
         wasSolved = false;
         messageElement.textContent = '';
     }
+
+    armBackGuard();
 }
 
 function resetGame() {
@@ -263,12 +265,44 @@ function isPuzzleInProgress() {
     return false;
 }
 
-// Ask for confirmation before leaving the page (back button, reload, closing the tab).
+// ---- Leave confirmation ----
+
+const LEAVE_MESSAGE = 'Your puzzle is not finished yet. Do you really want to leave? Your progress will be lost.';
+
+let backGuardActive = false;   // true while the extra history entry exists
+let leaving = false;           // true after the player confirmed leaving
+
+// Reloading or closing the tab: the browser shows its own confirmation dialog.
 window.addEventListener('beforeunload', event => {
-    if (!isPuzzleInProgress()) return;
+    if (leaving || !isPuzzleInProgress()) return;
     event.preventDefault();
     event.returnValue = '';   // required by some browsers to show the dialog
 });
+
+// Back button (also on Android, where 'beforeunload' shows no dialog):
+// an extra history entry catches the first "back", so the page can ask first.
+function armBackGuard() {
+    if (backGuardActive || !isPuzzleInProgress()) return;
+    history.pushState({ sudokuBackGuard: true }, '');
+    backGuardActive = true;
+}
+
+window.addEventListener('popstate', () => {
+    if (!backGuardActive) return;
+    backGuardActive = false;
+    if (isPuzzleInProgress() && !window.confirm(LEAVE_MESSAGE)) {
+        armBackGuard();   // stay on the page and catch the next "back" again
+        return;
+    }
+    leaving = true;
+    setTimeout(() => { leaving = false; }, 1000);   // in case there is no previous page
+    history.back();
+});
+
+// Browsers only respect history entries created after a user interaction,
+// so the guard is (re)armed on every tap, click or key press.
+document.addEventListener('pointerdown', armBackGuard);
+document.addEventListener('keydown', armBackGuard);
 
 // Prevent the button from taking focus on click, so the selected cell stays selected.
 hintButton.addEventListener('mousedown', event => event.preventDefault());
