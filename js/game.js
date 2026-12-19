@@ -252,6 +252,24 @@ newPuzzleButton.addEventListener('click', () => {
 // The timer stops while the player selection is open.
 document.getElementById('switch-player').addEventListener('click', stopTimer);
 
+// A puzzle is in progress when it has player entries or hints and is not solved.
+function isPuzzleInProgress() {
+    if (wasSolved) return false;
+    for (let row = 0; row < 9; row++) {
+        for (let col = 0; col < 9; col++) {
+            if (grid[row][col] !== 0 && !isGiven(row, col)) return true;
+        }
+    }
+    return false;
+}
+
+// Ask for confirmation before leaving the page (back button, reload, closing the tab).
+window.addEventListener('beforeunload', event => {
+    if (!isPuzzleInProgress()) return;
+    event.preventDefault();
+    event.returnValue = '';   // required by some browsers to show the dialog
+});
+
 // Prevent the button from taking focus on click, so the selected cell stays selected.
 hintButton.addEventListener('mousedown', event => event.preventDefault());
 hintButton.addEventListener('click', giveHint);

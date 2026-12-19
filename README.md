@@ -16,6 +16,7 @@ Play it online via the link above, or open `index.html` in a web browser. No ins
 - Timer and points per solved puzzle
 - Multiple players with saved settings and total score
 - Visual styles: Light, Dark and X-Mas
+- Confirmation prompt before leaving an unfinished puzzle
 
 Player data is stored locally in the browser (`localStorage`).
 
