@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
@@ -10,51 +10,57 @@
 <body>
     <div id="player-overlay" class="player-overlay" role="dialog" aria-modal="true" aria-labelledby="player-dialog-title">
         <div class="player-dialog">
-            <h2 id="player-dialog-title">Who is playing?</h2>
+            <h2 id="player-dialog-title">Wer spielt?</h2>
             <div id="known-players-section" hidden>
-                <p class="player-label">Continue as:</p>
+                <p class="player-label">Weiterspielen als:</p>
                 <div id="player-list" class="player-list"></div>
-                <p class="player-label">Or enter a new name:</p>
+                <p class="player-label">Oder neuen Namen eingeben:</p>
             </div>
             <div id="no-known-players-section">
-                <p class="player-label">Enter your name:</p>
+                <p class="player-label">Gib deinen Namen ein:</p>
             </div>
-            <input type="text" id="player-name-input" class="player-name-input" maxlength="20" placeholder="Your name" autocomplete="off">
+            <input type="text" id="player-name-input" class="player-name-input" maxlength="20" placeholder="Dein Name" aria-label="Dein Name" autocomplete="off">
             <p id="player-error" class="player-error" role="alert"></p>
-            <button id="start-game-button" type="button" class="player-start-btn">Start Game</button>
+            <button id="start-game-button" type="button" class="player-start-btn">Spiel starten</button>
         </div>
     </div>
 
     <main id="main-game" inert>
         <h1>Sudoku</h1>
         <div class="player-info">
-            <span>Playing as: <strong id="current-player-name"></strong></span>
-            <button id="switch-player" type="button">Switch Player</button>
-            <span>Time: <strong id="timer" class="timer">00:00</strong></span>
-            <span>Points: <strong id="points" class="points">0</strong></span>
+            <div class="player-row">
+                <span class="player-name">Spieler: <strong id="current-player-name"></strong></span>
+                <button id="switch-player" type="button">Spieler wechseln</button>
+            </div>
+            <div class="stats">
+                <div class="stat">Zeit <strong id="timer" class="timer">00:00</strong></div>
+                <div class="stat">Punkte <strong id="points" class="points">0</strong></div>
+            </div>
         </div>
-        <div id="board" class="board" role="grid" aria-label="Sudoku board"></div>
+        <div id="board" class="board" role="grid" aria-label="Sudoku-Spielfeld"></div>
         <p id="message" class="message" aria-live="polite"></p>
         <div class="controls">
-            <button id="reset" type="button">Reset</button>
-            <button id="new-puzzle" type="button">New Puzzle</button>
-            <button id="hint" type="button">Hint</button>
+            <button id="reset" type="button">Zurücksetzen</button>
+            <button id="new-puzzle" type="button" class="primary">Neues Spiel</button>
+            <button id="hint" type="button">Hinweis</button>
         </div>
-        <div class="setting">
-            <label for="difficulty">Difficulty:</label>
-            <select id="difficulty">
-                <option value="easy">Easy</option>
-                <option value="medium" selected>Medium</option>
-                <option value="hard">Hard</option>
-            </select>
-        </div>
-        <div class="setting">
-            <label for="style">Style:</label>
-            <select id="style">
-                <option value="light" selected>Light</option>
-                <option value="dark">Dark</option>
-                <option value="xmas">X-Mas</option>
-            </select>
+        <div class="settings">
+            <div class="setting">
+                <label for="difficulty">Schwierigkeit</label>
+                <select id="difficulty">
+                    <option value="easy">Leicht</option>
+                    <option value="medium" selected>Mittel</option>
+                    <option value="hard">Schwer</option>
+                </select>
+            </div>
+            <div class="setting">
+                <label for="style">Stil</label>
+                <select id="style">
+                    <option value="light" selected>Hell</option>
+                    <option value="dark">Dunkel</option>
+                    <option value="xmas">Weihnachten</option>
+                </select>
+            </div>
         </div>
     </main>
 

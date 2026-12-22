@@ -110,10 +110,10 @@ function applyStyle(style) {
 // Returns { valid: true, name } or { valid: false, error }.
 function validatePlayerName(raw) {
     const name = raw.trim();
-    if (!name) return { valid: false, error: 'Please enter a name.' };
-    if (name.length > 20) return { valid: false, error: 'Name must be at most 20 characters.' };
+    if (!name) return { valid: false, error: 'Bitte gib einen Namen ein.' };
+    if (name.length > 20) return { valid: false, error: 'Der Name darf höchstens 20 Zeichen lang sein.' };
     if (!/^[\p{L}\d]+$/u.test(name)) {
-        return { valid: false, error: 'Name may only contain letters and digits, no spaces or special characters.' };
+        return { valid: false, error: 'Der Name darf nur Buchstaben und Ziffern enthalten, keine Leer- oder Sonderzeichen.' };
     }
     return { valid: true, name };
 }
@@ -166,7 +166,7 @@ function showPlayerDialog(onConfirmed) {
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.className = name === lastPlayer ? 'player-btn player-btn-last' : 'player-btn';
-            btn.textContent = name === lastPlayer ? `${name} (continue)` : name;
+            btn.textContent = name === lastPlayer ? `${name} (weiterspielen)` : name;
             btn.addEventListener('click', () => _confirmPlayer(name));
             playerList.appendChild(btn);
         });

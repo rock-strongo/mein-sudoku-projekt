@@ -94,14 +94,14 @@ function calculatePoints() {
 function handleSolved() {
     const time = formatTime(getElapsedTime());
     if (puzzleScored) {
-        return `Congratulations! You solved the Sudoku in ${time}. This puzzle has already earned points, so no further points are awarded.`;
+        return `Glückwunsch! Du hast das Sudoku in ${time} gelöst. Für dieses Rätsel gab es bereits Punkte, deshalb kommen keine weiteren dazu.`;
     }
     const points = calculatePoints();
     puzzleScored = true;
     totalPoints = Math.min(totalPoints + points, Number.MAX_SAFE_INTEGER);
     savePlayerPoints(currentPlayer, totalPoints);
     renderPoints();
-    return `Congratulations! You solved the Sudoku in ${time} and earned ${points} points.`;
+    return `Glückwunsch! Du hast das Sudoku in ${time} gelöst und ${points} ${points === 1 ? 'Punkt' : 'Punkte'} bekommen.`;
 }
 
 // Returns a 9x9 array of booleans: true where a number was inserted by a hint.
@@ -118,7 +118,7 @@ function buildBoard() {
             cell.inputMode = 'numeric';
             cell.maxLength = 1;
             cell.className = 'cell';
-            cell.setAttribute('aria-label', `Row ${row + 1}, column ${col + 1}`);
+            cell.setAttribute('aria-label', `Zeile ${row + 1}, Spalte ${col + 1}`);
 
             if (col === 2 || col === 5) cell.classList.add('block-right');
             if (row === 2 || row === 5) cell.classList.add('block-bottom');
@@ -267,7 +267,7 @@ function isPuzzleInProgress() {
 
 // ---- Leave confirmation ----
 
-const LEAVE_MESSAGE = 'Your puzzle is not finished yet. Do you really want to leave? Your progress will be lost.';
+const LEAVE_MESSAGE = 'Dein Rätsel ist noch nicht fertig. Möchtest du die Seite wirklich verlassen? Dein Fortschritt geht verloren.';
 
 let backGuardActive = false;   // true while the extra history entry exists
 let leaving = false;           // true after the player confirmed leaving
